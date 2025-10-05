@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: kor-exporter
+  namespace: kor
+  labels:
+    app: kor-exporter
+spec:
+  schedule: "0 0 1 * *" # min hour day month day-of-week
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: kor-exporter
+            app.kubernetes.io/instance: kor
+            app.kubernetes.io/managed-by: Helm
+            app.kubernetes.io/name: kor
+            app.kubernetes.io/version: 0.6.4
+            helm.sh/chart: kor-0.2.4
+          name: kor-exporter-cronjob
+        spec:
+          serviceAccountName: kor
+          containers:
+            - name: kor-exporter-container
+              image: yonahdissen/kor:latest
+              command:
+                - kor
+              args:
+                - all
+          restartPolicy: Never
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 2
