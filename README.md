@@ -1,6 +1,8 @@
 # Install Kor
 
 ```bash
+helm repo add kor https://yonahd.github.io/kor
+helm repo update
 helm upgrade -i kor --namespace kor --create-namespace kor/kor
 ```
 ### Deploy cronjob to get all Kors.
@@ -36,5 +38,3 @@ search for `kor`, if you find it go to the next step.
 If it's up, you are good to import Grafana.
 
 Open Grafana > Dashboards > New > Import > past ID `19863` > Import. Done ✅.
-
-
